@@ -1,6 +1,6 @@
-# REST API 接口定義書：配送ステータス更新 API（Z.HW 版）
+# REST API インタフェース定義書：配送ステータス更新 API（Z.HW 版）
 
-この文書は、配送ステータス更新 API の **外部接口仕様** を定義する。
+この文書は、配送ステータス更新 API の **外部インタフェース仕様** を定義する。
 `case_context/01_basic_design_delivery_status.md` §2, §5, §6, §7 を根拠とする。
 内部処理の詳細は `work_notes/05_detail_design_delivery_status_filled.md` を参照。
 
@@ -80,7 +80,7 @@ Content-Type: application/json
 |---|---|---|---|
 | deliveryId | `deliveryId` | String | 更新対象の伝票 ID |
 | status | `status` | String | 更新後ステータス |
-| updatedAt | `updatedAt` | String (ISO8601) | DB に記録した更新日時 |
+| updatedAt | `updatedAt` | String (ISO8601) | リクエストの updatedAt をそのまま返却（DB には LocalDateTime として保存） |
 
 （根拠：01 §6「正常時：deliveryId, status, updatedAt」）
 

@@ -8,11 +8,11 @@ import org.springframework.http.HttpStatus;
  */
 public enum ErrorCode {
 
-    VALIDATION_ERROR("E-LG-001", HttpStatus.BAD_REQUEST, "入力内容が不正です。"),
+    VALIDATION_ERROR("E-LG-001", HttpStatus.BAD_REQUEST, "入力内容に誤りがあります。"),
     INVALID_STATUS_TRANSITION("E-LG-002", HttpStatus.BAD_REQUEST, "ステータス遷移が不正です。"),
     AUTHENTICATION_ERROR("E-LG-401", HttpStatus.UNAUTHORIZED, "認証エラーです。"),
-    DELIVERY_NOT_FOUND("E-LG-404", HttpStatus.NOT_FOUND, "配送伝票が存在しません。"),
-    OPTIMISTIC_LOCK_CONFLICT("E-LG-409", HttpStatus.CONFLICT, "排他制御エラーです。"),
+    DELIVERY_NOT_FOUND("E-LG-404", HttpStatus.NOT_FOUND, "指定された配送伝票が存在しません。"),
+    OPTIMISTIC_LOCK_CONFLICT("E-LG-409", HttpStatus.CONFLICT, "他の更新と競合しました。再度お試しください。"),
     SYSTEM_ERROR("E-LG-500", HttpStatus.INTERNAL_SERVER_ERROR, "システムエラーが発生しました。");
 
     private final String code;

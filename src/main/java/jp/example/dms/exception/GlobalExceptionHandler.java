@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
             MethodArgumentNotValidException ex, HttpServletRequest request) {
         ErrorCode errorCode = ErrorCode.VALIDATION_ERROR;
         String deliveryId = extractDeliveryId(request);
-        LOGGER.warn("business error occurred. errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
+        LOGGER.warn("Business error: errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
         return buildResponse(errorCode, errorCode.getDefaultMessage());
     }
 
@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
             ConstraintViolationException ex, HttpServletRequest request) {
         ErrorCode errorCode = ErrorCode.VALIDATION_ERROR;
         String deliveryId = extractDeliveryId(request);
-        LOGGER.warn("business error occurred. errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
+        LOGGER.warn("Business error: errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
         return buildResponse(errorCode, errorCode.getDefaultMessage());
     }
 
@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
             HttpMessageNotReadableException ex, HttpServletRequest request) {
         ErrorCode errorCode = ErrorCode.VALIDATION_ERROR;
         String deliveryId = extractDeliveryId(request);
-        LOGGER.warn("business error occurred. errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
+        LOGGER.warn("Business error: errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
         return buildResponse(errorCode, errorCode.getDefaultMessage());
     }
 
@@ -53,7 +53,7 @@ public class GlobalExceptionHandler {
             BusinessException ex, HttpServletRequest request) {
         ErrorCode errorCode = ex.getErrorCode();
         String deliveryId = extractDeliveryId(request);
-        LOGGER.warn("business error occurred. errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
+        LOGGER.warn("Business error: errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId);
         return buildResponse(errorCode, ex.getMessage());
     }
 
@@ -62,7 +62,7 @@ public class GlobalExceptionHandler {
             SystemException ex, HttpServletRequest request) {
         ErrorCode errorCode = ex.getErrorCode();
         String deliveryId = extractDeliveryId(request);
-        LOGGER.error("system error occurred. errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId, ex);
+        LOGGER.error("System error: errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId, ex);
         return buildResponse(errorCode, errorCode.getDefaultMessage());
     }
 
@@ -71,7 +71,7 @@ public class GlobalExceptionHandler {
             RuntimeException ex, HttpServletRequest request) {
         ErrorCode errorCode = ErrorCode.SYSTEM_ERROR;
         String deliveryId = extractDeliveryId(request);
-        LOGGER.error("unexpected system error occurred. errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId, ex);
+        LOGGER.error("System error: errorCode={}, deliveryId={}", errorCode.getCode(), deliveryId, ex);
         return buildResponse(errorCode, errorCode.getDefaultMessage());
     }
 
